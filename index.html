@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de Nicolás Gabriel Pradines — Desarrollador Web Full Stack especializado en PHP, Laravel, React, Angular y más." />
+  <meta name="author" content="Nicolás Gabriel Pradines" />
+  <title>Nicolás Pradines · Full Stack Developer</title>
+
+  <!-- Skip link for accessibility -->
+  <style>
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: #00f0ff;
+      color: #000;
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      border-radius: 0 0 6px 6px;
+      z-index: 9999;
+      transition: top 0.2s;
+      font-family: 'Share Tech Mono', monospace;
+    }
+    .skip-link:focus { top: 0; }
+  </style>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080c10;
+      --bg2:       #0d1318;
+      --surface:   #111820;
+      --border:    #1e2d3d;
+      --cyan:      #00f0ff;
+      --cyan-dim:  #00bfcc;
+      --green:     #39ff8a;
+      --orange:    #ff7043;
+      --text:      #cdd9e5;
+      --text-dim:  #7a8fa6;
+      --heading:   #ffffff;
+      --mono:      'Share Tech Mono', monospace;
+      --sans:      'Syne', sans-serif;
+      --radius:    8px;
+      --transition: 0.25s ease;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 3px; }
+
+    /* ===== FOCUS STYLES (accessibility) ===== */
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ===== GRID BACKGROUND ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    section { padding: 6rem 0; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(8,12,16,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--cyan);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--text-dim); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--cyan);
+    }
+
+    .hero-name {
+      font-family: var(--sans);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-name .accent { color: var(--cyan); }
+
+    .hero-role {
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--green);
+      margin: 1.2rem 0 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-dim);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--cyan);
+      color: #000;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--green);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(57,255,138,0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* ===== AVATAR ===== */
+    .hero-avatar-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan), var(--green), var(--orange), var(--cyan));
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-avatar-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,240,255,0.08) 0%, transparent 70%);
+    }
+
+    .hero-avatar {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 4px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 5rem;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-label::before {
+      content: '//';
+      color: var(--text-dim);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--bg2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-text p strong { color: var(--text); }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      transition: border-color var(--transition);
+    }
+
+    .stat-card:hover { border-color: var(--cyan); }
+
+    .stat-number {
+      font-family: var(--mono);
+      font-size: 1.8rem;
+      color: var(--cyan);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 0.3rem;
+      font-family: var(--mono);
+      letter-spacing: 0.05em;
+    }
+
+    .hobby-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .hobby-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .hobby-title {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .hobby-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .skill-category:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .skill-cat-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      transition: all var(--transition);
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* ===== PROJECTS ===== */
+    #projects { background: var(--bg2); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .project-icon { font-size: 1.8rem; }
+
+    .project-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .project-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: var(--mono);
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: all var(--transition);
+    }
+
+    .project-link:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .project-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .project-techs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tech {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0,240,255,0.2);
+      background: rgba(0,240,255,0.05);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    .project-placeholder {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+      color: var(--text-dim);
+      min-height: 200px;
+    }
+
+    .project-placeholder .plus {
+      font-size: 2rem;
+      color: var(--border);
+    }
+
+    .project-placeholder p {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      transition: all var(--transition);
+    }
+
+    .contact-link:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateX(4px);
+    }
+
+    .contact-link-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 1.1rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      width: 100%;
+      transition: border-color var(--transition);
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .form-group textarea { min-height: 120px; }
+
+    .btn-send {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+      align-self: flex-start;
+    }
+
+    .btn-send:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .footer-copy span { color: var(--cyan); }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-avatar-wrap { width: 150px; height: 150px; margin: 0 auto; order: -1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* ===== CURSOR GLOW ===== */
+    .glow-cursor {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: left 0.1s ease, top 0.1s ease;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor glow -->
+  <div class="glow-cursor" id="glow" aria-hidden="true"></div>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- NAV -->
+  <nav role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Inicio — Nicolás Pradines">NGP<span>.dev</span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="hero-tag" aria-label="Disponible para trabajar">Disponible para trabajar</p>
+            <h1 id="hero-heading" class="hero-name">
+              Nicolás<br/>
+              <span class="accent">Pradines</span>
+            </h1>
+            <p class="hero-role" aria-label="Rol: Full Stack Developer">// Full Stack Developer</p>
+            <p class="hero-desc">
+              Construyo experiencias web completas, desde interfaces dinámicas hasta APIs robustas. Apasionado por el código limpio y los proyectos con propósito.
+            </p>
+            <div class="hero-ctas">
+              <a href="#projects" class="btn-primary">Ver proyectos →</a>
+              <a href="#contact" class="btn-secondary">Contactame</a>
+            </div>
+          </div>
+          <div class="hero-avatar-wrap" aria-hidden="true">
+            <div class="hero-avatar" role="img" aria-label="Avatar de Nicolás Pradines">
+              👨‍💻
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="section-label">Sobre mí</p>
+          <h2 id="about-heading" class="section-title">Quién soy</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text fade-in">
+            <p>Soy <strong>Nicolás Gabriel Pradines</strong>, desarrollador web Full Stack con pasión por construir aplicaciones sólidas y bien diseñadas.</p>
+            <p>Me manejo tanto en el <strong>frontend</strong> (HTML, CSS, JavaScript, React, Angular) como en el <strong>backend</strong> (PHP, Laravel, Node.js), siempre buscando la mejor solución para cada problema.</p>
+            <p>Creo que el buen código no solo funciona: es legible, mantenible y accesible para todos.</p>
+
+            <div class="about-stats" role="list" aria-label="Estadísticas">
+              <div class="stat-card" role="listitem">
+                <div class="stat-number">6+</div>
+                <div class="stat-label">Tecnologías</div>
+              </div>
+              <div class="stat-card" role="listitem">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Ganas de aprender</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <div class="hobby-card" aria-label="Hobby: Running">
+              <div class="hobby-icon" aria-hidden="true">🏃</div>
+              <div>
+                <p class="hobby-title">Running</p>
+                <p class="hobby-desc">El running es mi forma de despejar la mente. Cada kilómetro me enseña algo sobre constancia y superación, valores que llevo también al código.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="section-label">Habilidades</p>
+          <h2 id="skills-heading" class="section-title">Stack tecnológico</h2>
+        </div>
+        <div class="skills-grid" role="list" aria-label="Tecnologías que manejo">
+          <div class="skill-category fade-in" role="listitem">
+            <h3 class="skill-cat-title">Frontend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Angular</span>
+            </div>
+          </div>
+          <div class="skill-category fade-in" role="listitem">
+            <h3 class="skill-cat-title">Backend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">Laravel</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="skill-category fade-in" role="listitem">
+            <h3 class="skill-cat-title">Base de datos</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="skill-category fade-in" role="listitem">
+            <h3 class="skill-cat-title">Herramientas</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Vercel</span>
+              <span class="skill-tag">Railway</span>
+              <span class="skill-tag">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="section-label">Proyectos</p>
+          <h2 id="projects-heading" class="section-title">Mi trabajo</h2>
+        </div>
+        <div class="projects-grid">
+          <!-- Proyecto de ejemplo -->
+          <article class="project-card fade-in" aria-label="Proyecto de ejemplo">
+            <div class="project-header">
+              <span class="project-icon" aria-hidden="true">🌐</span>
+              <div class="project-links">
+                <a href="#" class="project-link" aria-label="Ver demo del proyecto">demo</a>
+                <a href="#" class="project-link" aria-label="Ver código en GitHub">repo</a>
+              </div>
+            </div>
+            <h3 class="project-name">Nombre del Proyecto</h3>
+            <p class="project-desc">Descripción breve de qué hace este proyecto, qué problema resuelve y qué aprendiste construyéndolo.</p>
+            <div class="project-techs" aria-label="Tecnologías usadas">
+              <span class="project-tech">Laravel</span>
+              <span class="project-tech">MySQL</span>
+              <span class="project-tech">React</span>
+            </div>
+          </article>
+
+          <!-- Placeholders -->
+          <div class="project-placeholder fade-in" aria-label="Próximo proyecto">
+            <span class="plus" aria-hidden="true">+</span>
+            <p>PRÓXIMO PROYECTO</p>
+            <p style="font-size:0.68rem;color:var(--border)">En construcción</p>
+          </div>
+          <div class="project-placeholder fade-in" aria-label="Próximo proyecto">
+            <span class="plus" aria-hidden="true">+</span>
+            <p>PRÓXIMO PROYECTO</p>
+            <p style="font-size:0.68rem;color:var(--border)">En construcción</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="section-label">Contacto</p>
+          <h2 id="contact-heading" class="section-title">Hablemos</h2>
+        </div>
+        <div class="contact-wrapper">
+          <div class="contact-info fade-in">
+            <p>¿Tenés un proyecto en mente o querés trabajar juntos? Escribime, siempre estoy abierto a nuevas oportunidades.</p>
+            <nav class="contact-links" aria-label="Links de contacto">
+              <a href="mailto:tu@email.com" class="contact-link" aria-label="Enviar email">
+                <span class="contact-link-icon" aria-hidden="true">✉️</span>
+                tu@email.com
+              </a>
+              <a href="https://linkedin.com/in/tu-perfil" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Perfil de LinkedIn (abre en nueva pestaña)">
+                <span class="contact-link-icon" aria-hidden="true">💼</span>
+                linkedin.com/in/tu-perfil
+              </a>
+              <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Perfil de GitHub (abre en nueva pestaña)">
+                <span class="contact-link-icon" aria-hidden="true">🐙</span>
+                github.com/tu-usuario
+              </a>
+            </nav>
+          </div>
+          <form class="contact-form fade-in" aria-label="Formulario de contacto" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="name" placeholder="Tu nombre" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" placeholder="Contame sobre tu proyecto..." required aria-describedby="message-hint"></textarea>
+              <span id="message-hint" style="font-size:0.7rem;color:var(--text-dim);font-family:var(--mono)">Mínimo 10 caracteres</span>
+            </div>
+            <button type="submit" class="btn-send">Enviar mensaje →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2025 <span>Nicolás Gabriel Pradines</span> · Hecho con código y ☕</p>
+      <p class="footer-copy" aria-label="Tecnologías usadas en este portfolio">HTML · CSS · JS</p>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor glow
+    const glow = document.getElementById('glow');
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top  = e.clientY + 'px';
+    });
+
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Form submit placeholder
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-send');
+      btn.textContent = '✓ Mensaje enviado';
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#000';
+      btn.style.borderColor = 'var(--green)';
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensaje →';
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
